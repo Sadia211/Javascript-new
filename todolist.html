@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple To Do List</title>
+
+    <style>
+        body{
+            font-family: Arial;
+            padding: 20px;
+        }
+
+        input{
+            padding: 8px;
+        }
+
+        button{
+            padding: 8px;
+            cursor: pointer;
+        }
+
+        li{
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>To Do List</h2>
+
+    <form id="myForm">
+        <input id="myInput" type="text" placeholder="Enter task">
+        <button>Add</button>
+    </form>
+
+    <ul id="myItem"></ul>
+
+    <script>
+
+        var myForm = document.getElementById("myForm");
+        var myInput = document.getElementById("myInput");
+        var myItem = document.getElementById("myItem");
+
+        myForm.addEventListener("submit", function(event){
+
+            event.preventDefault();
+
+            var items = `
+                <li>
+                    ${myInput.value}
+                    <button onclick="deleteElement(this)">Delete</button>
+                </li>
+            `;
+
+            myItem.insertAdjacentHTML("beforeend", items);
+
+            myInput.value = "";
+        });
+
+        function deleteElement(button){
+            button.parentElement.remove();
+        }
+
+    </script>
+
+</body>
+</html>
